@@ -1,6 +1,6 @@
-# TERMINAL 3 — Site vitrine + Backend + Dashboard
+# STACKTRIOTECH — Site vitrine + Backend + Dashboard
 
-Site vitrine de TERMINAL 3 (agence digitale, Abidjan) avec **API backend**, **base de données SQLite**, **dashboard d’administration**, **notifications email** et **upload d’images**.
+Site vitrine de STACKTRIOTECH (agence digitale, Abidjan) avec **API backend**, **base de données SQLite**, **dashboard d’administration**, **notifications email** et **upload d’images**.
 
 ## Stack
 
