@@ -11,3 +11,4 @@ server/uploads
 .claude/
 .env
 .env.*
+!.env.example

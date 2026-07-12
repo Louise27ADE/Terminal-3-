@@ -26,10 +26,9 @@ Site vitrine de TERMINAL 3 (agence digitale, Abidjan) avec **API backend**, **ba
 
 ```bash
 npm install
-cp .env.example .env
 ```
 
-Modifiez `.env` : `JWT_SECRET`, `ADMIN_PASSWORD`, et optionnellement la config SMTP.
+Configurez les **variables d’environnement** listées dans [`.env.example`](.env.example) sur votre machine (fichier local, ignoré par Git).
 
 ## Démarrer en local
 
@@ -41,9 +40,7 @@ npm run dev
 - **Dashboard admin** : http://localhost:5173/admin
 - **API** : http://localhost:3001/api
 
-Identifiants par défaut (premier démarrage) :
-- Email : `admin@terminal3.com`
-- Mot de passe : `TERMINAL 3Admin!`
+Identifiants admin : voir `ADMIN_EMAIL` et `ADMIN_PASSWORD` dans [`.env.example`](.env.example) (compte créé au premier démarrage).
 
 ## Production
 
@@ -56,18 +53,16 @@ Le serveur Express sert le build React, l’API et les fichiers uploadés sur le
 
 ## Notifications email
 
-Dans `.env`, activez :
+Variables disponibles dans [`.env.example`](.env.example) :
 
-```env
-MAIL_ENABLED=true
-NOTIFY_EMAIL=contact@terminal3.com
-SMTP_HOST=smtp.votre-fournisseur.com
-SMTP_PORT=587
-SMTP_USER=votre-email@example.com
-SMTP_PASS=mot-de-passe-app
-SMTP_FROM=TERMINAL 3 <contact@terminal3.com>
-APP_URL=https://votre-domaine.com
-```
+| Variable | Description |
+|----------|-------------|
+| `MAIL_ENABLED` | `true` pour activer l’envoi |
+| `NOTIFY_EMAIL` | Destinataire des alertes |
+| `SMTP_HOST` / `SMTP_PORT` | Serveur SMTP |
+| `SMTP_USER` / `SMTP_PASS` | Identifiants SMTP |
+| `SMTP_FROM` | Expéditeur affiché |
+| `APP_URL` | URL publique (liens dans les emails) |
 
 À chaque nouveau message ou devis, un email est envoyé à `NOTIFY_EMAIL` avec un lien vers le dashboard.
 
@@ -83,10 +78,9 @@ Les fichiers sont stockés dans `server/uploads/` et servis via `/uploads/...`.
 
 ### Option 1 — Docker (recommandé)
 
-```bash
-cp .env.example .env
-# Éditez .env (JWT_SECRET, ADMIN_PASSWORD, MAIL_*, APP_URL)
+Configurez les variables d’environnement (voir [`.env.example`](.env.example)), puis :
 
+```bash
 docker compose up -d --build
 ```
 
@@ -94,46 +88,43 @@ Site accessible sur http://localhost:3001 (frontend + API).
 
 Les volumes persistent la base SQLite et les images uploadées.
 
-### Option 2 — VPS (Node.js + PM2)
+### Option 2 — VPS (stacktrio.tech)
+
+Fichiers prêts dans le dossier [`deploy/`](deploy/) :
+
+| Fichier | Rôle |
+|---------|------|
+| `deploy/setup-vps.sh` | Installation complète (Node, PM2, Nginx) |
+| `deploy/update.sh` | Mise à jour après `git push` |
+| `deploy/env.production.example` | Modèle `.env` production |
+| `deploy/ecosystem.config.cjs` | Config PM2 |
+| `deploy/nginx/stacktrio.tech.conf` | Reverse proxy Nginx |
+
+**DNS** (registrar) — IP du VPS : `162.35.175.22`
+
+```
+stacktrio.tech      A  →  162.35.175.22
+www.stacktrio.tech  A  →  162.35.175.22
+```
+
+**Sur le VPS (Ubuntu) :**
 
 ```bash
-npm install
-npm run build
-
-# Variables d'environnement
-export NODE_ENV=production
-export PORT=3001
-export JWT_SECRET=...
-export APP_URL=https://votre-domaine.com
-
-pm2 start server/index.js --name terminal3
-pm2 save
+git clone https://github.com/Louise27ADE/Terminal-3-.git /var/www/stacktrio
+cd /var/www/stacktrio
+bash deploy/setup-vps.sh
+# Éditez .env si demandé, puis :
+certbot --nginx -d stacktrio.tech -d www.stacktrio.tech
 ```
 
-Placez un reverse proxy (Nginx/Caddy) devant le port 3001 avec HTTPS.
-
-**Nginx (extrait) :**
-
-```nginx
-server {
-    listen 443 ssl;
-    server_name votre-domaine.com;
-
-    location / {
-        proxy_pass http://127.0.0.1:3001;
-        proxy_http_version 1.1;
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-    }
-}
-```
+Mises à jour ultérieures : `bash deploy/update.sh`
 
 ### Option 3 — Railway / Render
 
 1. Connectez le dépôt GitHub
 2. Build command : `npm install && npm run build`
 3. Start command : `npm start`
-4. Variables d’environnement : copiez depuis `.env.example`
+4. Variables d’environnement : reprenez les clés de [`.env.example`](.env.example)
 5. Ajoutez un **volume persistant** pour `server/data` et `server/uploads`
 
 ## Dashboard admin
@@ -177,5 +168,6 @@ src/
 ## Sécurité
 
 - Changez `JWT_SECRET` et `ADMIN_PASSWORD` en production
+- Ne commitez jamais de secrets (SMTP, mots de passe) sur GitHub
 - Activez HTTPS via un reverse proxy
 - Sauvegardez régulièrement `server/data/` et `server/uploads/`
