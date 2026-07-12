@@ -1,10 +1,13 @@
-import { site } from '../data/content.js'
-
-const message = encodeURIComponent(
-  'Bonjour TERMINAL 3, je souhaite avoir plus d’informations sur vos services.'
-)
+import { useContent } from '../context/ContentContext.jsx'
 
 export default function WhatsAppButton() {
+  const { content } = useContent()
+  const { site, sections } = content
+  const message = encodeURIComponent(
+    sections.whatsapp?.message ||
+      'Bonjour TERMINAL 3, je souhaite avoir plus d’informations sur vos services.'
+  )
+
   return (
     <a
       className="wa-float"

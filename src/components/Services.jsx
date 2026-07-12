@@ -1,16 +1,18 @@
-import { services } from '../data/content.js'
+import { useContent } from '../context/ContentContext.jsx'
 import Icon from './Icon.jsx'
 
 export default function Services() {
+  const { content } = useContent()
+  const { services, sections } = content
+  const meta = sections.services || {}
+
   return (
     <section id="services" className="section">
       <div className="container">
         <div className="section__head reveal">
-          <span className="section__eyebrow">Nos services</span>
-          <h2 className="section__title">Ce que nous faisons</h2>
-          <p className="section__subtitle">
-            Une équipe polyvalente pour couvrir tous vos besoins numériques.
-          </p>
+          <span className="section__eyebrow">{meta.eyebrow}</span>
+          <h2 className="section__title">{meta.title}</h2>
+          {meta.subtitle && <p className="section__subtitle">{meta.subtitle}</p>}
         </div>
 
         <div className="services__grid">

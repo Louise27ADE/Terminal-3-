@@ -1,6 +1,9 @@
-import { site } from '../data/content.js'
+import { useContent } from '../context/ContentContext.jsx'
 
 export default function Hero() {
+  const { content } = useContent()
+  const { site, hero } = content
+
   return (
     <section id="accueil" className="hero">
       <div className="hero__bg" aria-hidden="true">
@@ -11,32 +14,33 @@ export default function Hero() {
 
       <div className="container hero__inner">
         <div className="hero__content reveal">
-          <span className="hero__eyebrow">● {site.tagline}</span>
+          <span className="hero__eyebrow">● {hero.eyebrow || site.tagline}</span>
           <h1 className="hero__title">
-            Nous construisons vos<br />
-            <span className="text-accent">solutions digitales</span>
+            {hero.titleLine1}<br />
+            <span className="text-accent">{hero.titleHighlight}</span>
           </h1>
-          <p className="hero__text">
-            {site.name} est votre partenaire digital.<br />
-            Du développement web &amp; mobile au design, à la formation et au community
-            management, nous réunissons les talents pour donner vie à vos idées.
-          </p>
+          <p className="hero__text">{hero.text}</p>
           <div className="hero__actions">
-            <a href="#contact" className="btn btn--primary">Démarrer un projet →</a>
-            <a href="#services" className="btn btn--ghost">Nos services</a>
+            <a href="#contact" className="btn btn--primary">{hero.ctaPrimary}</a>
+            <a href="#services" className="btn btn--ghost">{hero.ctaSecondary}</a>
           </div>
-          <div className="hero__mini-stats">
-            <div><strong>5+</strong><span>Ans d’expérience</span></div>
-            <div><strong>20+</strong><span>Projets</span></div>
-            <div><strong>100%</strong><span>Passion</span></div>
-          </div>
+          {hero.miniStats?.length > 0 && (
+            <div className="hero__mini-stats">
+              {hero.miniStats.map((s) => (
+                <div key={s.label}>
+                  <strong>{s.value}</strong>
+                  <span>{s.label}</span>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
 
         <div className="hero__visual reveal" aria-hidden="true">
           <div className="hero__card-img">
             <img
-              src="https://images.unsplash.com/photo-1655720357872-ce227e4164ba?auto=format&fit=crop&w=760&h=540&q=75"
-              alt="Équipe TERMINAL 3 au travail"
+              src={hero.image}
+              alt={`Équipe ${site.name} au travail`}
               loading="eager"
             />
             <div className="hero__card-bar">
@@ -49,7 +53,7 @@ export default function Hero() {
 ✓ déployé`}</pre>
           </div>
           <div className="hero__float hero__float--badge">
-            <span className="hero__float-dot" /> En ligne 24/7
+            <span className="hero__float-dot" /> {hero.floatBadge}
           </div>
         </div>
       </div>

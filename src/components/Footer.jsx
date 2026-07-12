@@ -1,24 +1,25 @@
-import { site, navLinks } from '../data/content.js'
+import { useContent } from '../context/ContentContext.jsx'
+import Logo from './Logo.jsx'
 
 export default function Footer() {
+  const { content } = useContent()
+  const { site, navLinks } = content
+  const links = navLinks.filter((l) => l.enabled !== false)
+
   return (
     <footer className="footer">
       <div className="container footer__inner">
         <div className="footer__brand">
-          <a href="#accueil" className="navbar__logo">
-            <span className="navbar__logo-mark">T3</span>
-            <span className="navbar__logo-text">{site.name}</span>
+          <a href="#accueil" className="footer__logo-link">
+            <Logo variant="footer" />
           </a>
-          <p className="footer__desc">
-            Votre partenaire digital : web, mobile, design,
-            formation & communication.
-          </p>
+          <p className="footer__desc">{site.footerDesc}</p>
         </div>
 
         <div className="footer__col">
           <h4>Navigation</h4>
           <ul>
-            {navLinks.map((l) => (
+            {links.map((l) => (
               <li key={l.href}><a href={l.href}>{l.label}</a></li>
             ))}
           </ul>

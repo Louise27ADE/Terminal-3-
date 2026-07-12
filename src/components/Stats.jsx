@@ -1,6 +1,9 @@
-import { stats } from '../data/content.js'
+import { useContent } from '../context/ContentContext.jsx'
 
 export default function Stats() {
+  const { content } = useContent()
+  const { stats } = content
+
   return (
     <section className="stats">
       <div className="container stats__grid">

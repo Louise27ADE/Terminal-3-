@@ -1,15 +1,17 @@
-import { process } from '../data/content.js'
+import { useContent } from '../context/ContentContext.jsx'
 
 export default function Process() {
+  const { content } = useContent()
+  const { process, sections } = content
+  const meta = sections.process || {}
+
   return (
     <section className="section">
       <div className="container">
         <div className="section__head reveal">
-          <span className="section__eyebrow">Notre approche</span>
-          <h2 className="section__title">Une méthode simple &amp; efficace</h2>
-          <p className="section__subtitle">
-            De la première idée à la mise en ligne, nous vous accompagnons à chaque étape.
-          </p>
+          <span className="section__eyebrow">{meta.eyebrow}</span>
+          <h2 className="section__title">{meta.title}</h2>
+          {meta.subtitle && <p className="section__subtitle">{meta.subtitle}</p>}
         </div>
 
         <div className="process__grid">

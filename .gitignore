@@ -1,6 +1,8 @@
 node_modules
 dist
 dist-ssr
+server/data
+server/uploads
 *.local
 *.log
 .DS_Store
